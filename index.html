@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chroma | Premium Color Picker</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+
+<body class="empty-state">
+    <div class="app-container">
+        <header>
+            <h1>Chroma</h1>
+            <p>Upload an image and explore its colors.</p>
+        </header>
+
+        <main>
+            <div class="canvas-container" id="drop-zone">
+                <canvas id="image-canvas"></canvas>
+                <div class="upload-placeholder" id="upload-placeholder">
+                    <svg width="64" height="64" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 16L12 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                        <path d="M9 11L12 8 15 11" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                        <path d="M8 16H16" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                    <span>Click or Drag & Drop Image</span>
+                    <input type="file" id="file-input" accept="image/*" hidden>
+                </div>
+            </div>
+
+            <aside class="color-panel">
+                <div class="color-preview" id="color-preview"></div>
+                <div class="color-details">
+                    <div class="color-value-group" id="hex-group">
+                        <label>HEX</label>
+                        <span class="value" id="hex-value">#FFFFFF</span>
+                        <button class="copy-btn" aria-label="Copy HEX">Copy</button>
+                    </div>
+                    <div class="color-value-group" id="rgb-group">
+                        <label>RGB</label>
+                        <span class="value" id="rgb-value">rgb(255, 255, 255)</span>
+                        <button class="copy-btn" aria-label="Copy RGB">Copy</button>
+                    </div>
+                </div>
+            </aside>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
