@@ -11,6 +11,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const copyBtns = document.querySelectorAll('.copy-btn');
 
     let isImageLoaded = false;
+    let isLocked = false;
 
     // --- Upload Logic ---
 
@@ -97,22 +98,35 @@ document.addEventListener('DOMContentLoaded', () => {
         canvas.style.display = 'block';
         document.body.classList.remove('empty-state');
         isImageLoaded = true;
+        isLocked = false; // Reset lock on new image load
     }
 
     // --- Color Picking Logic ---
 
     canvas.addEventListener('mousemove', (e) => {
-        if (!isImageLoaded) return;
+        if (!isImageLoaded || isLocked) return;
         pickColor(e);
     });
 
     canvas.addEventListener('click', (e) => {
         if (!isImageLoaded) return;
-        // Optional: Maybe lock the selection or animate a click?
-        // For now just copy? Or just pick.
-        pickColor(e);
-        // visual feedback
+
+        isLocked = !isLocked;
+
+        if (isLocked) {
+            // Ensure we capture the color exactly where we clicked
+            pickColor(e);
+        } else {
+            // On unlock, we also probably want to update to the current mouse position
+            // which is exactly where we clicked.
+            pickColor(e);
+        }
     });
+
+    // Removed contextmenu listener as we are using left click now.
+    // However, we might still want to prevent context menu if user accidentally right clicks? 
+    // Or just let it be default. User didn't ask to block it if we aren't using it.
+    // Let's remove the blocker to return standard browser behavior for right click.
 
     function pickColor(e) {
         const rect = canvas.getBoundingClientRect();
